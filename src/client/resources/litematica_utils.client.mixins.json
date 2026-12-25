@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "dev.ssrodri.litematicautils.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractContainerScreenMixin",
+		"BlockItemInvoker",
+		"MultiPlayerGameModeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

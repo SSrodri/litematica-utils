@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "litematica_utils_gametest",
+	"version": "1.0.0",
+	"name": "Litematica Utils Game Tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.ssrodri.litematicautils.gametest.BreakGuardGameTest",
+			"dev.ssrodri.litematicautils.gametest.PlaceGuardGameTest",
+			"dev.ssrodri.litematicautils.gametest.HelpersGameTest"
+		]
+	},
+	"mixins": [
+		"litematica_utils_gametest.mixins.json"
+	],
+	"depends": {
+		"litematica_utils": "*",
+		"fabric-api": "*"
+	}
+}

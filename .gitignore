@@ -1,0 +1,63 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+*.log
+logs/
+crash-reports/
+
+# windows
+
+Thumbs.db
+Desktop.ini
+
+# credentials and personal settings
+
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+.claude/settings.local.json
+
+# Litematica and MaLiLib, copied from the mods folder
+
+libs/*.jar
