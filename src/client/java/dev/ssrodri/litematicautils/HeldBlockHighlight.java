@@ -54,10 +54,19 @@ public final class HeldBlockHighlight {
 
 		for (Region region : SchematicMatcher.regions()) {
 			BoundingBox box = region.box();
+			int minX = Math.max(box.minX(), center.getX() - range);
+			int minY = Math.max(box.minY(), center.getY() - range);
+			int minZ = Math.max(box.minZ(), center.getZ() - range);
+			int maxX = Math.min(box.maxX(), center.getX() + range);
+			int maxY = Math.min(box.maxY(), center.getY() + range);
+			int maxZ = Math.min(box.maxZ(), center.getZ() + range);
 
-			for (BlockPos pos : BlockPos.betweenClosed(
-					Math.max(box.minX(), center.getX() - range), Math.max(box.minY(), center.getY() - range), Math.max(box.minZ(), center.getZ() - range),
-					Math.min(box.maxX(), center.getX() + range), Math.min(box.maxY(), center.getY() + range), Math.min(box.maxZ(), center.getZ() + range))) {
+			// Out of range. betweenClosed must not get such a box: it would practically never end.
+			if (minX > maxX || minY > maxY || minZ > maxZ) {
+				continue;
+			}
+
+			for (BlockPos pos : BlockPos.betweenClosed(minX, minY, minZ, maxX, maxY, maxZ)) {
 				if (!DataManager.getRenderLayerRange().isPositionWithinRange(pos)) {
 					continue;
 				}

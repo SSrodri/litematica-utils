@@ -141,6 +141,19 @@ public final class HelpersGameTest implements FabricClientGameTest {
 		this.check("stone has five gaps, " + this.gaps(), this.gaps().size() == 5);
 		this.give("hotbar.0 andesite 5");
 		this.check("andesite has none", this.gaps().isEmpty());
+
+		// Away from the schematic on one, two and three axes. This once froze the game.
+		this.give("hotbar.0 stone 64");
+
+		for (String far : new String[] {"40 100 0", "0 140 0", "0 100 -40", "40 140 0", "40 100 40", "0 140 40", "-40 140 -40", "12 100 3"}) {
+			this.command("tp @a " + far);
+			this.context.waitTicks(10);
+			this.check("no gaps from far away at " + far, this.gaps().isEmpty());
+		}
+
+		this.command("tp @a 0.5 100 0.5 0 0");
+		this.context.waitTicks(10);
+		this.check("the gaps are back up close", this.gaps().size() == 5);
 	}
 
 	private void testMaterialAndChest() {
